@@ -1,0 +1,19 @@
+/* MERO SEO — per-service theme. One knob: --brand-h.
+   Accent: raspberry-crimson red (340) — "dark red, closer to raspberry".
+   Cream stays the shared warm accent.
+
+   Because the brand is red, the chart "negative/loss" semantic must move OFF
+   red so a drop/toxic link doesn't blend with the brand. We use coral-amber. */
+:root {
+  --brand-h: 340;          /* raspberry-crimson — the one number that re-accents the system */
+
+  --chart-neg:   #C2410C;  /* loss / toxic — coral-amber, distinct from brand red */
+  --danger:      #C2410C;  /* "bad" state in UI (fail / risk pills) */
+  --danger-tint: #FBEAE0;
+}
+
+[data-theme="dark"] {
+  --chart-neg:   #E8884A;
+  --danger:      #E8884A;
+  --danger-tint: #3A2415;
+}

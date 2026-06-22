@@ -34,7 +34,7 @@ function tagText(html, tagName) {
   return decodeHtml(stripHtml(match?.[1] || ''));
 }
 
-export function parseRobotsTxt(text = '', userAgent = 'SCISeoBot') {
+export function parseRobotsTxt(text = '', userAgent = 'MEROSeoBot') {
   const groups = [];
   let current = null;
 
@@ -191,7 +191,7 @@ export function extractSeoSignals(html, pageUrl, origin) {
 export async function fetchRobotsRules(origin, fetchImpl = fetch) {
   try {
     const response = await fetchImpl(new URL('/robots.txt', origin).toString(), {
-      headers: { 'User-Agent': 'SCISeoBot/1.0' },
+      headers: { 'User-Agent': 'MEROSeoBot/1.0' },
     });
     if (!response.ok) return parseRobotsTxt('');
     return parseRobotsTxt(await response.text());
@@ -220,7 +220,7 @@ export async function crawlSite({ startUrl, maxPages = 25, maxDepth = 2, fetchIm
     }
 
     try {
-      const response = await fetchImpl(item.url, { headers: { 'User-Agent': 'SCISeoBot/1.0' } });
+      const response = await fetchImpl(item.url, { headers: { 'User-Agent': 'MEROSeoBot/1.0' } });
       const contentType = response.headers?.get?.('content-type') || '';
       if (!response.ok) {
         errors.push({ url: item.url, reason: `HTTP ${response.status}` });

@@ -1,0 +1,51 @@
+/* CHART / DATA-VIZ TOKENS
+   The palette charts read. Anchored on the brand: series 1 follows --brand-h
+   (one-knob theming), the rest is a harmonized, tamed categorical set that sits
+   calmly with azure + cream — distinct enough for multi-series, never neon.
+   Every chart element can still be re-colored to any HEX by the user; these are
+   only the defaults. Flat fills, no gradients (brand discipline). */
+
+:root {
+  /* --- Categorical (multi-series). chart-1 = brand, chart-2 = warm/cream. --- */
+  --chart-1: hsl(var(--brand-h) 80% 45%);   /* azure — primary series (follows --brand-h) */
+  --chart-2: hsl(38 70% 52%);               /* warm gold (cream family, legible as line) */
+  --chart-3: hsl(168 52% 40%);              /* teal */
+  --chart-4: hsl(266 45% 58%);              /* violet */
+  --chart-5: hsl(330 58% 58%);              /* rose */
+  --chart-6: hsl(150 42% 44%);              /* green */
+  --chart-7: hsl(222 46% 56%);              /* indigo */
+  --chart-8: hsl(16 70% 58%);               /* coral */
+
+  /* --- Sequential ramp (single metric, light → deep; follows the brand) --- */
+  --chart-seq-1: var(--brand-light);
+  --chart-seq-2: var(--brand);
+  --chart-seq-3: var(--brand-deep);
+
+  /* --- Accent: the one warm highlight (e.g. the bar/point being emphasised) --- */
+  --chart-accent: var(--cream);
+  --chart-accent-ink: var(--cream-ink);
+
+  /* --- Structural (grids, axes, empty tracks, labels) --- */
+  --chart-grid:  var(--line);
+  --chart-axis:  var(--text-muted);
+  --chart-track: var(--surface-tint);   /* empty/background portion of bars & rings */
+  --chart-label: var(--text-body);
+
+  /* --- Semantic (up/down, gain/loss) --- */
+  --chart-pos: var(--success);
+  --chart-neg: #E24B4A;
+}
+
+/* Dark theme — lift lightness so series stay legible on dark cards. */
+[data-theme="dark"] {
+  --chart-1: hsl(var(--brand-h) 78% 60%);
+  --chart-2: hsl(40 78% 62%);
+  --chart-3: hsl(168 52% 52%);
+  --chart-4: hsl(266 60% 70%);
+  --chart-5: hsl(330 70% 68%);
+  --chart-6: hsl(150 48% 56%);
+  --chart-7: hsl(222 65% 68%);
+  --chart-8: hsl(16 78% 66%);
+
+  --chart-neg: #F0807F;
+}

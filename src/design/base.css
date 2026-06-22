@@ -1,0 +1,14 @@
+/* BASE — global element defaults that put the brand tokens to work everywhere.
+   Imported last by styles.css. Keep this tiny: only truly-global element rules. */
+
+/* Cream text selection — the warm brand signature, visible on every page. */
+::selection {
+  background: var(--highlight);
+  color: var(--cream-ink);
+}
+
+/* Keyboard focus ring uses the brand accent, consistent across all services. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,111 @@
+/* COLOR SYSTEM
+   "Deep sky" azure brand blue + Midnight navy + a warm cream accent, on white
+   with soft tinted section backgrounds. The hue is Mykola's own, not a clone.
+
+   ============================================================================
+   BRAND LAYER — a sub-service overrides ONE number: --brand-h (the hue).
+   Everything blue derives from it via HSL, so the *style* stays recognizable
+   while the *accent* changes per service. Ship a tiny *.theme.css per service
+   (see ../ui_kits/_theme.example.css) that re-declares just --brand-h.
+   Studio default = deep-sky azure (hue 205 ≈ #0B79C6).
+
+   Cream is deliberately NOT derived from the hue — it's the constant warm
+   identity accent shared across every MERO service. Keep it.
+   ============================================================================ */
+:root {
+  --brand-h:   205;    /* THE KNOB — deep-sky azure. Per service, change ONLY this. */
+  --brand-s:   88%;    /* saturation — rarely needs changing */
+
+  /* derived — don't edit per service */
+  --brand:        hsl(var(--brand-h) var(--brand-s) 41%);              /* primary action / accent */
+  --brand-deep:   hsl(var(--brand-h) var(--brand-s) 32%);             /* hover / pressed / ink */
+  --brand-light:  hsl(var(--brand-h) calc(var(--brand-s) - 18%) 62%); /* highlight + dark accent */
+  --brand-tint:   hsl(var(--brand-h) var(--brand-s) 96%);             /* soft accent background */
+}
+
+:root {
+  /* --- Brand primitives (aliases onto the brand layer — keep names stable) --- */
+  --picton:        var(--brand-light);  /* light brand blue (logo highlight) */
+  --battery:       var(--brand);         /* primary action blue */
+  --battery-deep:  var(--brand-deep);    /* hover / pressed */
+  --midnight:      #011631;  /* headlines, text, dark surfaces */
+
+  /* Cream — the constant warm accent (cross-brand identity, not hue-derived) */
+  --cream:         #F5D48D;  /* warm highlight fill */
+  --cream-deep:    #C99A3A;  /* cream-family border / strong warm line */
+  --cream-ink:     #6E5212;  /* readable text ON a cream fill (both themes) */
+
+  /* --- Neutral ramp (cool, navy-tinted) --- */
+  --white:    #FFFFFF;
+  --n-50:     #EFF8FC;  /* soft blue tint */
+  --n-75:     #FDF4E2;  /* warm cream tint */
+  --n-100:    #E8EEF2;  /* board / app background */
+  --n-200:    #E4EBF0;  /* hairline */
+  --n-300:    #D3DDE6;  /* stronger border */
+  --n-400:    #8C99A8;  /* muted text / icons */
+  --n-600:    #4A5A6E;  /* secondary text */
+  --n-900:    #011631;  /* primary text (= midnight) */
+
+  /* --- Semantic: light theme --- */
+  --board:       var(--n-100);
+  --bg:          var(--white);
+  --panel:       var(--white);
+  --surface-tint:   var(--n-50);
+  --surface-cream:  var(--n-75);
+  --chrome:      #F4F8FB;
+
+  --text-strong: var(--midnight);
+  --text-body:   var(--n-600);
+  --text-muted:  var(--n-400);
+
+  --line:        var(--n-200);
+  --line-strong: var(--n-300);
+
+  --accent:      var(--battery);
+  --accent-ink:  var(--battery-deep);
+  --accent-tint: var(--brand-tint);
+
+  /* Warm highlight — the memorable cream accent. Use for: featured/"new"
+     markers, text ::selection, hover on cream sections, pull-quotes. */
+  --highlight:       var(--cream);          /* warm fill (badges, markers) */
+  --highlight-tint:  var(--surface-cream);  /* warm section / hover background */
+  --highlight-ink:   var(--cream-ink);      /* text ON a cream fill */
+
+  --success:      #12A150;
+  --success-tint: #E7F7EE;
+
+  --shadow-card: 0 1px 2px rgba(1,22,49,.04), 0 6px 24px rgba(1,22,49,.06);
+  --shadow-pop:  0 8px 30px rgba(1,22,49,.12);
+}
+
+/* --- Semantic: dark theme --- */
+[data-theme="dark"] {
+  --board:       #03101F;
+  --bg:          #06182B;
+  --panel:       #0A2236;
+  --surface-tint:   #0C2034;
+  --surface-cream:  #2A2415;
+  --chrome:      #082034;
+
+  --text-strong: #EAF3FA;
+  --text-body:   #9FB4C6;
+  --text-muted:  #5E748A;
+
+  --line:        #163349;
+  --line-strong: #1F4159;
+
+  --accent:      var(--picton);
+  --accent-ink:  #7CD0F2;
+  --accent-tint: #0E2D44;
+
+  /* Warm highlight (dark) — cream fill stays light, so ink stays dark */
+  --highlight:       var(--cream);
+  --highlight-tint:  var(--surface-cream);  /* = #2A2415 in dark */
+  --highlight-ink:   var(--cream-ink);
+
+  --success:      #3BD17F;
+  --success-tint: #0E2A1C;
+
+  --shadow-card: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.35);
+  --shadow-pop:  0 10px 34px rgba(0,0,0,.45);
+}
