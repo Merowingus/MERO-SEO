@@ -1,0 +1,38 @@
+export const sampleData = {
+  site: 'sci-example.com',
+  keywords: [
+    { keyword: 'seo audit tool', volume: 1300, difficulty: 51, position: 14, cpc: 7.4 },
+    { keyword: 'technical seo audit', volume: 1900, difficulty: 34, position: 12, cpc: 8 },
+    { keyword: 'seo audit checklist', volume: 900, difficulty: 44, position: 9, cpc: 4.2 },
+    { keyword: 'competitor keyword analysis', volume: 800, difficulty: 58, position: 22, cpc: 6.1 },
+    { keyword: 'backlink profile analysis', volume: 700, difficulty: 62, position: 18, cpc: 5.6 },
+    { keyword: 'internal linking optimization', volume: 500, difficulty: 37, position: 7, cpc: 3.9 },
+    { keyword: 'meta tag optimization', volume: 650, difficulty: 42, position: 11, cpc: 4.8 },
+    { keyword: 'seo dashboard software', volume: 450, difficulty: 53, position: 28, cpc: 11.2 },
+  ],
+  competitors: [
+    { domain: 'rankpilot.io', traffic: 42000, keywordOverlap: 62, referringDomains: 410, contentScore: 84 },
+    { domain: 'serpdesk.co', traffic: 25000, keywordOverlap: 47, referringDomains: 260, contentScore: 78 },
+    { domain: 'auditwave.com', traffic: 12000, keywordOverlap: 41, referringDomains: 190, contentScore: 74 },
+  ],
+  backlinkProfile: {
+    backlinks: 4200,
+    referringDomains: 160,
+    dofollowPercent: 73,
+    toxicLinks: 40,
+    authorityLinks: 34,
+  },
+  pageAudit: {
+    title: 'SEO Dashboard for Competitive Research and Website Audits',
+    metaDescription: 'Analyze keywords, competitors, backlinks, tags, internal links, and website optimization issues from one practical dashboard.',
+    h1: 'SEO Dashboard',
+    h2Count: 6,
+    canonical: true,
+    indexable: true,
+    imageCount: 8,
+    imagesWithAlt: 6,
+    internalLinks: 22,
+    externalLinks: 4,
+    schemaTypes: ['Organization', 'BreadcrumbList'],
+  },
+};

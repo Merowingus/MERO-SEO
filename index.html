@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCI SEO Dashboard</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <div>
+            <strong>SCI SEO</strong>
+            <small data-i18n="workspace">Workspace</small>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Dashboard sections">
+          <button class="nav-item active" data-tab="overview" type="button">
+            <span>◈</span><span data-i18n="overview">Overview</span>
+          </button>
+          <button class="nav-item" data-tab="keywords" type="button">
+            <span>#</span><span data-i18n="keywords">Keywords</span>
+          </button>
+          <button class="nav-item" data-tab="competitors" type="button">
+            <span>◎</span><span data-i18n="competitors">Competitors</span>
+          </button>
+          <button class="nav-item" data-tab="links" type="button">
+            <span>↗</span><span data-i18n="links">Link Profile</span>
+          </button>
+          <button class="nav-item" data-tab="onpage" type="button">
+            <span>✓</span><span data-i18n="onpage">On-page Audit</span>
+          </button>
+          <button class="nav-item" data-tab="crawler" type="button">
+            <span>⌕</span><span data-i18n="crawler">Crawler</span>
+          </button>
+        </nav>
+
+        <div class="language-card">
+          <span data-i18n="language">Language</span>
+          <div class="segmented">
+            <button class="lang-button active" data-lang="en" type="button">EN</button>
+            <button class="lang-button" data-lang="uk" type="button">UA</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" data-i18n="instrument">SEO instrument</p>
+            <h1 data-i18n="title">Search growth dashboard</h1>
+          </div>
+          <label class="site-field">
+            <span data-i18n="site">Website</span>
+            <input id="siteInput" type="text" autocomplete="off" />
+          </label>
+        </header>
+
+        <section class="stats-grid" id="statsGrid" aria-label="SEO statistics"></section>
+
+        <section class="tab-panel active" id="overview">
+          <div class="wide-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow" data-i18n="focusMap">Focus map</p>
+                <h2 data-i18n="whatToDo">What to work on now</h2>
+              </div>
+            </div>
+            <div class="action-grid" id="actionGrid"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="keywords">
+          <div class="tool-layout">
+            <form class="control-panel" id="keywordForm">
+              <h2 data-i18n="keywordTool">Keyword tool</h2>
+              <label>
+                <span data-i18n="keyword">Keyword</span>
+                <input name="keyword" placeholder="technical seo audit" required />
+              </label>
+              <div class="input-row">
+                <label>
+                  <span data-i18n="volume">Volume</span>
+                  <input name="volume" type="number" min="0" value="500" />
+                </label>
+                <label>
+                  <span data-i18n="difficulty">Difficulty</span>
+                  <input name="difficulty" type="number" min="0" max="100" value="45" />
+                </label>
+              </div>
+              <div class="input-row">
+                <label>
+                  <span data-i18n="position">Position</span>
+                  <input name="position" type="number" min="1" value="18" />
+                </label>
+                <label>
+                  <span data-i18n="cpc">CPC</span>
+                  <input name="cpc" type="number" min="0" step="0.1" value="4.5" />
+                </label>
+              </div>
+              <button class="primary" type="submit" data-i18n="addKeyword">Add keyword</button>
+              <label>
+                <span data-i18n="csvKeywords">CSV import: keyword, volume, difficulty, position, cpc</span>
+                <textarea id="keywordCsv" rows="5" placeholder="seo services,900,48,11,6.5"></textarea>
+              </label>
+              <button class="secondary" id="importKeywords" type="button" data-i18n="import">Import CSV</button>
+            </form>
+            <div class="data-panel">
+              <div class="section-heading">
+                <h2 data-i18n="keywordClusters">Keyword clusters</h2>
+                <button class="ghost" id="resetData" type="button" data-i18n="reset">Reset sample</button>
+              </div>
+              <div id="keywordClusters"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="keyword">Keyword</th>
+                      <th data-i18n="intent">Intent</th>
+                      <th data-i18n="position">Position</th>
+                      <th data-i18n="opportunity">Opportunity</th>
+                    </tr>
+                  </thead>
+                  <tbody id="keywordTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="competitors">
+          <div class="tool-layout">
+            <form class="control-panel" id="competitorForm">
+              <h2 data-i18n="competitorAnalyzer">Competitor analyzer</h2>
+              <label><span data-i18n="domain">Domain</span><input name="domain" placeholder="competitor.com" required /></label>
+              <label><span data-i18n="traffic">Traffic</span><input name="traffic" type="number" min="0" value="12000" /></label>
+              <label><span data-i18n="overlap">Keyword overlap</span><input name="keywordOverlap" type="number" min="0" max="100" value="35" /></label>
+              <label><span data-i18n="refDomains">Ref. domains</span><input name="referringDomains" type="number" min="0" value="140" /></label>
+              <label><span data-i18n="contentScore">Content score</span><input name="contentScore" type="number" min="0" max="100" value="70" /></label>
+              <button class="primary" type="submit" data-i18n="addCompetitor">Add competitor</button>
+            </form>
+            <div class="data-panel">
+              <h2 data-i18n="competitiveMap">Competitive map</h2>
+              <div id="competitorCards" class="competitor-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="links">
+          <div class="tool-layout">
+            <form class="control-panel" id="backlinkForm">
+              <h2 data-i18n="linkProfile">Link profile</h2>
+              <label><span data-i18n="backlinks">Backlinks</span><input name="backlinks" type="number" min="0" /></label>
+              <label><span data-i18n="refDomains">Ref. domains</span><input name="referringDomains" type="number" min="0" /></label>
+              <label><span data-i18n="dofollow">Dofollow %</span><input name="dofollowPercent" type="number" min="0" max="100" /></label>
+              <label><span data-i18n="toxic">Toxic links</span><input name="toxicLinks" type="number" min="0" /></label>
+              <label><span data-i18n="authority">Authority links</span><input name="authorityLinks" type="number" min="0" /></label>
+              <button class="primary" type="submit" data-i18n="updateProfile">Update profile</button>
+            </form>
+            <div class="data-panel">
+              <h2 data-i18n="profileHealth">Profile health</h2>
+              <div id="backlinkHealth"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="onpage">
+          <div class="tool-layout">
+            <form class="control-panel" id="pageForm">
+              <h2 data-i18n="internalOptimization">Internal optimization</h2>
+              <label><span data-i18n="titleTag">Title tag</span><input name="title" /></label>
+              <label><span data-i18n="meta">Meta description</span><textarea name="metaDescription" rows="3"></textarea></label>
+              <label><span>H1</span><input name="h1" /></label>
+              <div class="input-row">
+                <label><span>H2</span><input name="h2Count" type="number" min="0" /></label>
+                <label><span data-i18n="images">Images</span><input name="imageCount" type="number" min="0" /></label>
+              </div>
+              <div class="input-row">
+                <label><span data-i18n="altImages">Alt images</span><input name="imagesWithAlt" type="number" min="0" /></label>
+                <label><span data-i18n="internalLinks">Internal links</span><input name="internalLinks" type="number" min="0" /></label>
+              </div>
+              <label><span data-i18n="externalLinks">External links</span><input name="externalLinks" type="number" min="0" /></label>
+              <div class="check-row">
+                <label><input name="canonical" type="checkbox" /> <span data-i18n="canonical">Canonical</span></label>
+                <label><input name="indexable" type="checkbox" /> <span data-i18n="indexable">Indexable</span></label>
+              </div>
+              <label><span data-i18n="schema">Schema types</span><input name="schemaTypes" placeholder="Organization, BreadcrumbList" /></label>
+              <button class="primary" type="submit" data-i18n="runAudit">Run audit</button>
+            </form>
+            <div class="data-panel">
+              <h2 data-i18n="auditResults">Audit results</h2>
+              <div id="pageAudit"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="crawler">
+          <div class="tool-layout">
+            <form class="control-panel" id="crawlForm">
+              <h2 data-i18n="crawlerRobot">Crawler robot</h2>
+              <label>
+                <span data-i18n="startUrl">Start URL</span>
+                <input name="startUrl" type="url" placeholder="https://example.com" required />
+              </label>
+              <div class="input-row">
+                <label>
+                  <span data-i18n="maxPages">Max pages</span>
+                  <input name="maxPages" type="number" min="1" max="100" value="15" />
+                </label>
+                <label>
+                  <span data-i18n="maxDepth">Max depth</span>
+                  <input name="maxDepth" type="number" min="0" max="5" value="2" />
+                </label>
+              </div>
+              <button class="primary" type="submit" data-i18n="startCrawl">Start crawl</button>
+              <label>
+                <span data-i18n="searchIndex">Search index</span>
+                <input id="indexSearch" type="search" placeholder="technical seo" />
+              </label>
+              <button class="secondary" id="searchButton" type="button" data-i18n="search">Search</button>
+            </form>
+            <div class="data-panel">
+              <div class="section-heading">
+                <div>
+                  <h2 data-i18n="indexedPages">Indexed pages</h2>
+                  <p class="muted" id="crawlStatus" data-i18n="crawlerIdle">Crawler is ready.</p>
+                </div>
+                <button class="ghost" id="refreshPages" type="button" data-i18n="refresh">Refresh</button>
+              </div>
+              <div id="searchResults" class="result-list"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>URL</th>
+                      <th data-i18n="titleTag">Title tag</th>
+                      <th data-i18n="internalLinks">Internal links</th>
+                      <th data-i18n="wordCount">Words</th>
+                    </tr>
+                  </thead>
+                  <tbody id="indexedPagesTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

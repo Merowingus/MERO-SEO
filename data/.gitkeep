@@ -1,0 +1,2 @@
+# Keeps the data/ directory in git. The SQLite index (data/*.db) is generated
+# at runtime by the crawler and is gitignored.
